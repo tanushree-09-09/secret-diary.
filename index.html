@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Diary</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Secret Diary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&family=Dancing+Script&family=Caveat&family=Indie+Flower&family=Sacramento&family=Shadows+Into+Light&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><button id="cover" aria-label="Open Secret Diary"><span class="name">Secret Diary</span></button>
+
+<div id="gate" class="book" hidden>
+<h1>Who goes there?</h1>
+<input id="user" placeholder="Username" autocomplete="username">
+<input id="pass" type="password" placeholder="Password" autocomplete="current-password">
+<div class="bar"><button id="login" class="main">Unlock</button><button id="signup">Create account</button><button id="shut">Close book</button></div>
+<p><small><span id="mode"></span> A forgotten password can’t be recovered.</small></p>
+</div>
+
+<div id="diary" hidden>
+<div id="tools">
+<button id="toc">📖 Contents</button>
+<select id="font" aria-label="Handwriting style"><option value="Dancing Script">Princess</option><option>Caveat</option><option>Indie Flower</option><option>Sacramento</option><option value="Shadows Into Light">Soft pencil</option><option value="Great Vibes">Royal</option><option value="Quicksand">Neat print</option></select>
+<select id="size" aria-label="Text size"><option value="2">Small</option><option value="3" selected>Normal</option><option value="5">Big</option><option value="6">Huge</option></select>
+<button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button>
+<span id="colors"></span><input type="color" id="pick" value="#c2457a" aria-label="Any color" style="width:46px;padding:2px">
+<button id="emo">😊 Emoji</button>
+<button id="lockit" class="main">Lock</button>
+<div id="emojis" class="bar" hidden></div>
+</div>
+
+<div class="book" id="contents"><h1 style="text-align:center">Contents</h1><div id="list"></div><div class="bar"><button id="add" class="main">＋ New page</button><button id="showback">Back cover</button></div></div>
+
+<div class="book" id="bloom" hidden><p id="quote"></p><div class="bar"><button id="onward" class="main">Turn the page</button></div></div>
+<div id="backview" hidden><div id="back"></div><div class="bar"><button id="reopen">Open again</button></div></div>
+
+<div class="book" id="page" hidden>
+<div class="top"><input type="date" id="date" aria-label="Date"><span id="num"></span></div>
+<input id="title" placeholder="Title of this day" aria-label="Title">
+<div id="editor" contenteditable="true" aria-label="Diary page"></div>
+<div id="imgbar" class="bar" hidden>Picture size <input type="range" id="width" min="15" max="100"><button data-side="left">Left</button><button data-side="center">Middle</button><button data-side="right">Right</button><button id="rm">Remove picture</button></div>
+<div class="bar"><button id="prev">‹ Previous</button><button id="pic" class="main">🖼️ Add picture</button><button id="save">💾 Save</button><button id="next">Next ›</button><button id="del">Delete page</button></div>
+<input type="file" id="file" accept="image/*" hidden>
+</div>
+</div>
+<p id="msg" role="status"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

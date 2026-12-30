@@ -1,0 +1,41 @@
+
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f8d5e0;--glow:#fff0f6;--paper:#fffafb;--ink:#5a2340;--rose:#c2457a;--blush:#f4a9c4;--gold:#b8893f;--line:#f6dbe5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2b1024;--glow:#4c1f40;--blush:#8d3f66;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#2b1024;--glow:#4c1f40;--blush:#8d3f66;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#d9a7b0;font-family:Quicksand,sans-serif;color:var(--ink);padding:16px}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--gold);border-radius:20px;padding:7px 13px}
+button{cursor:pointer}button:hover{background:#ffe3ee}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.main{background:var(--rose);color:#fff}.main:hover{background:#a93567}
+#cover{display:flex;align-items:flex-end;justify-content:center;position:relative;width:min(92vw,calc((100vh - 70px)*0.5837));aspect-ratio:359/615;margin:8px auto;padding:0 0 9%;border:2px solid #e7c377;border-left:14px solid #4a2a63;border-radius:6px 18px 18px 6px;background:url(cover.jpg) center/100% 100%;box-shadow:10px 16px 40px #1c0f38aa;container-type:inline-size}
+#cover:hover{background:url(cover.jpg) center/100% 100%;filter:brightness(1.07)}
+#cover::after{content:"";position:absolute;inset:3%;border:3px double #f0cf85;border-radius:4px 12px 12px 4px}
+.name{font:17cqw/1.1 "Great Vibes",cursive;color:#fff0c4;text-shadow:0 2px 8px #14082e,0 0 18px #14082e}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(wallpaper.jpg) center 70%/cover}
+#back{display:block;width:min(92vw,calc((100vh - 130px)*.56));aspect-ratio:350/626;margin:0 auto;border-radius:18px;background:url(back.jpg) center/100% 100%}
+.book{max-width:760px;margin:0 auto;background:var(--paper);color:#5a2340;border-radius:8px 22px 22px 8px;border-left:18px solid #d9789f;box-shadow:6px 7px 0 #f4c3d5,0 16px 40px #5a234055;padding:22px clamp(14px,5vw,48px)}
+#gate{max-width:400px;text-align:center}
+#gate input{display:block;width:100%;margin:10px 0;color:#5a2340;background:#fff}
+h1{font:46px "Great Vibes",cursive;margin:4px}
+#tools{max-width:760px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--bg);padding:8px;border-radius:18px}
+.dot{width:28px;height:28px;padding:0;border-radius:50%}.dot:hover{filter:brightness(1.15)}
+.top{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid var(--blush);padding-bottom:8px}
+.top input{border:0;background:none;color:#5a2340;color-scheme:light}
+#title{width:100%;border:0;background:none;color:#5a2340;font:36px "Great Vibes",cursive}
+#editor{min-height:560px;outline:0;font:24px/32px "Dancing Script",cursive;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);overflow-wrap:anywhere;display:flow-root}
+#editor.placing{cursor:crosshair;box-shadow:0 0 0 3px var(--blush)}
+#editor img{max-width:100%;border-radius:12px;border:4px solid #fff;box-shadow:0 2px 10px #5a234044;cursor:pointer}
+#editor img.left{float:left;margin:4px 16px 8px 0}#editor img.right{float:right;margin:4px 0 8px 16px}#editor img.center{display:block;margin:8px auto}
+#editor img.sel{outline:3px dashed var(--rose)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:12px}
+#list button{display:flex;gap:10px;width:100%;margin:6px 0;text-align:left;background:#fff;color:#5a2340}
+#list b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#msg{text-align:center;min-height:1.4em;margin:8px}
+#editor .fx{user-select:none}
+#editor .fig{margin:4px 0;touch-action:none;cursor:grab}
+#editor .fig img{display:block;width:100%;margin:0 auto;pointer-events:none}
+#editor .sel img{outline:3px dashed var(--rose)}
+#emojis{max-height:38vh;overflow:auto}#emojis button{border:0;padding:2px 5px;font-size:24px}#emojis .tab{font-size:13px;border:1px solid var(--gold);padding:4px 9px}
+#bloom{text-align:center;font:34px/1.5 "Dancing Script",cursive;padding-top:60px;padding-bottom:60px}
